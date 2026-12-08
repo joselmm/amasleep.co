@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { WHATSAPP_NUMBER } from '../data/products.js'
 import { useCart } from '../context/CartContext.jsx'
 import { navidadPromoWaSuffix } from '../utils/promo.js'
+import ZoomableImage from './ZoomableImage.jsx'
 
 const MEASURE_MIN_SCALE = 0.5
 const MEASURE_MAX_SCALE = 4
@@ -11,8 +12,6 @@ export default function ProductModal({ product, onClose }) {
     const [selectedSizes, setSelectedSizes] = useState([])
     const [foldable, setFoldable] = useState(false)
     const [added, setAdded] = useState(false)
-    const [zoom, setZoom] = useState(false)
-    const [origin, setOrigin] = useState('50% 50%')
     const [showMeasuresModal, setShowMeasuresModal] = useState(false)
     const [measureScale, setMeasureScale] = useState(1)
     const [measurePos, setMeasurePos] = useState({ x: 0, y: 0 })
@@ -83,13 +82,6 @@ export default function ProductModal({ product, onClose }) {
         setSelectedSizes((prev) =>
             prev.includes(size) ? prev.filter((s) => s !== size) : [...prev, size]
         )
-    }
-
-    const handleZoomMove = (e) => {
-        const rect = e.currentTarget.getBoundingClientRect()
-        const x = ((e.clientX - rect.left) / rect.width) * 100
-        const y = ((e.clientY - rect.top) / rect.height) * 100
-        setOrigin(`${x}% ${y}%`)
     }
 
     const handleAddToCart = () => {
@@ -246,19 +238,12 @@ export default function ProductModal({ product, onClose }) {
                 <div className="p-6 sm:p-8 max-h-[85vh] overflow-y-auto">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                         <div>
-                            <div
-                                className="relative overflow-hidden rounded-2xl shadow-md mb-4 h-64 cursor-zoom-in"
-                                onMouseEnter={() => setZoom(true)}
-                                onMouseLeave={() => { setZoom(false); setOrigin('50% 50%') }}
-                                onMouseMove={handleZoomMove}>
-                                <img
-                                    src={product.image}
-                                    alt={product.name}
-                                    draggable={false}
-                                    className="w-full h-full object-cover object-[center_75%] select-none transition-transform duration-200 ease-out"
-                                    style={{ transformOrigin: origin, transform: zoom ? 'scale(2.2)' : 'scale(1)' }}
-                                />
-                            </div>
+                            <ZoomableImage
+                                key={product.id}
+                                src={product.image}
+                                alt={product.name}
+                                className="rounded-2xl shadow-md mb-4 h-64"
+                            />
 
                             <div className="bg-brand-50 p-4 rounded-2xl border border-brand-100 space-y-2">
                                 <div className="flex items-center justify-between">

@@ -1,32 +1,16 @@
-import { useState } from 'react'
 import { WHATSAPP_NUMBER } from '../data/products.js'
 import { navidadPromoWaSuffix } from '../utils/promo.js'
+import ZoomableImage from './ZoomableImage.jsx'
 
 export default function ProductCard({ product, onOpenProduct }) {
-    const [zoom, setZoom] = useState(false)
-    const [origin, setOrigin] = useState('50% 50%')
-
     const waMessage = encodeURIComponent(`Hola, quisiera cotizar el ${product.name} (Garantía ${product.warranty}, Altura ${product.height}).${navidadPromoWaSuffix()}`)
     const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`
-
-    const handleZoomMove = (e) => {
-        const rect = e.currentTarget.getBoundingClientRect()
-        const x = ((e.clientX - rect.left) / rect.width) * 100
-        const y = ((e.clientY - rect.top) / rect.height) * 100
-        setOrigin(`${x}% ${y}%`)
-    }
 
     return (
         <div className="bg-white rounded-3xl overflow-hidden card-shadow border border-gray-100 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
             <div>
                 {/* CARD HEADER & IMAGE */}
-                <div className="relative h-56 overflow-hidden bg-gray-100 cursor-zoom-in"
-                     onMouseEnter={() => setZoom(true)}
-                     onMouseLeave={() => { setZoom(false); setOrigin('50% 50%') }}
-                     onMouseMove={handleZoomMove}>
-                    <img src={product.image} alt={product.name} draggable={false}
-                         className="w-full h-full object-cover object-[center_75%] select-none transition-transform duration-200 ease-out"
-                         style={{ transformOrigin: origin, transform: zoom ? 'scale(1.6)' : 'scale(1)' }} />
+                <ZoomableImage src={product.image} alt={product.name} showControls={false} className="h-56">
                     <div className="absolute top-4 left-4 flex flex-col gap-1">
                         <span className="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
                             Altura: {product.height}
@@ -38,7 +22,7 @@ export default function ProductCard({ product, onOpenProduct }) {
                     <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm text-brand-700 text-xs font-bold px-3 py-1 rounded-lg shadow">
                         <i className="fa-solid fa-shield-halved text-brand-500 mr-1"></i> {product.warranty}
                     </div>
-                </div>
+                </ZoomableImage>
 
                 {/* CARD BODY */}
                 <div className="p-6">
