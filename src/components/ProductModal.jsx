@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { WHATSAPP_NUMBER } from '../data/products.js'
 import { useCart } from '../context/CartContext.jsx'
+import { navidadPromoWaSuffix } from '../utils/promo.js'
 
 export default function ProductModal({ product, onClose }) {
     const { addItem } = useCart()
@@ -60,6 +61,7 @@ export default function ProductModal({ product, onClose }) {
         if (product.optionFoldable) {
             message += ` Diseño: ${foldable ? 'Plegable Tipo Libro' : 'Estándar'}.`
         }
+        message += navidadPromoWaSuffix()
         return encodeURIComponent(message)
     }, [product, selectedSizes, foldable])
 

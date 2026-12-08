@@ -14,3 +14,11 @@ export function isSnowSeason(date = new Date()) {
   const day = date.getDate()
   return (month === 10 && day >= 25) || month === 11
 }
+
+export const NAVIDAD_PROMO_WA_TEXT =
+  ' Incluir la promoción “Navidad para Soñar” (15% de descuento, válida hasta el 25 de diciembre).'
+
+// Texto para los mensajes de WhatsApp: solo dentro del rango de la promoción.
+export function navidadPromoWaSuffix(date = new Date()) {
+  return isNavidadParaSonarPromo(date) ? NAVIDAD_PROMO_WA_TEXT : ''
+}

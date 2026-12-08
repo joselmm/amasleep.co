@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { WHATSAPP_NUMBER } from '../data/products.js'
+import { navidadPromoWaSuffix } from '../utils/promo.js'
 
 export default function ProductCard({ product, onOpenProduct }) {
     const [zoom, setZoom] = useState(false)
     const [origin, setOrigin] = useState('50% 50%')
 
-    const waMessage = encodeURIComponent(`Hola, quisiera cotizar el ${product.name} (Garantía ${product.warranty}, Altura ${product.height}).`)
+    const waMessage = encodeURIComponent(`Hola, quisiera cotizar el ${product.name} (Garantía ${product.warranty}, Altura ${product.height}).${navidadPromoWaSuffix()}`)
     const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`
 
     const handleZoomMove = (e) => {

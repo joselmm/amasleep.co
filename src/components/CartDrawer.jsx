@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { WHATSAPP_NUMBER } from '../data/products.js'
 import { useCart } from '../context/CartContext.jsx'
+import { navidadPromoWaSuffix } from '../utils/promo.js'
 
 export default function CartDrawer({ open, onClose }) {
     const { items, removeItem, clear, count } = useCart()
@@ -18,6 +19,7 @@ export default function CartDrawer({ open, onClose }) {
         })
         let message = `Hola, quisiera cotizar los siguientes productos:\n${lines.join('\n')}`
         if (note.trim()) message += `\n\nNota: ${note.trim()}`
+        message += navidadPromoWaSuffix()
         return encodeURIComponent(message)
     }, [items, note])
 
