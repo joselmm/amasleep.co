@@ -33,8 +33,8 @@ export default function Footer() {
                     <div>
                         <h4 className="font-bold text-white text-sm mb-4 uppercase tracking-wider">Contacto Directo</h4>
                         <ul className="space-y-2 text-sm text-gray-400">
-                            <li><i className="fa-solid fa-phone text-brand-400 mr-2"></i> 311 708 36 48</li>
-                            <li><i className="fa-solid fa-envelope text-brand-400 mr-2"></i> euroespumas@gmail.com</li>
+                            <li><i className="fa-solid fa-phone text-brand-400 mr-2"></i> <a href="https://wa.me/573128975247" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">312 897 5247</a></li>
+                            <li><i className="fa-solid fa-envelope text-brand-400 mr-2"></i> <a href="mailto:euroespumas@gmail.com" className="hover:text-white transition-colors">euroespumas@gmail.com</a></li>
                             <li><i className="fa-solid fa-shield text-brand-400 mr-2"></i> Productos con Garantía Oficial</li>
                         </ul>
                     </div>
