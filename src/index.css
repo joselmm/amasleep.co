@@ -1,5 +1,125 @@
 @import "tailwindcss";
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+/* ===== MARCA: Touche (títulos) ===== */
+@font-face {
+    font-family: 'Touche';
+    src: url('./assets/fonts/touche/Touche-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Touche';
+    src: url('./assets/fonts/touche/Touche-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Touche';
+    src: url('./assets/fonts/touche/Touche-Semibold.otf') format('opentype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Touche';
+    src: url('./assets/fonts/touche/Touche-Bold.otf') format('opentype');
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Touche';
+    src: url('./assets/fonts/touche/Touche-Italic.otf') format('opentype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* ===== MARCA: Publica Sans (cuerpo) ===== */
+@font-face {
+    font-family: 'Publica Sans';
+    src: url('./assets/fonts/publica-sans/PublicaSans-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Publica Sans';
+    src: url('./assets/fonts/publica-sans/PublicaSans-Italic.otf') format('opentype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Publica Sans';
+    src: url('./assets/fonts/publica-sans/PublicaSans-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Publica Sans';
+    src: url('./assets/fonts/publica-sans/PublicaSans-Bold.otf') format('opentype');
+    font-weight: 600 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Publica Sans';
+    src: url('./assets/fonts/publica-sans/PublicaSans-ExtraBold.otf') format('opentype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Publica Sans';
+    src: url('./assets/fonts/publica-sans/PublicaSans-Black.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ===== MARCA: Shifa Rame (eslogan) ===== */
+@font-face {
+    font-family: 'Shifa Rame';
+    src: url('./assets/fonts/shifa-rame/ShifaRame-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ===== MARCA: Antipasto Pro (logo "ama") ===== */
+@font-face {
+    font-family: 'Antipasto';
+    src: url('./assets/fonts/antipasto/Antipasto-ExtraLight.ttf') format('truetype');
+    font-weight: 100 300;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Antipasto';
+    src: url('./assets/fonts/antipasto/Antipasto-Regular.ttf') format('truetype');
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ===== MARCA: strokeWeight (logo "sleep") ===== */
+@font-face {
+    font-family: 'strokeWeight';
+    src: url('./assets/fonts/strokeweight/strokeWeight100.otf') format('opentype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 @theme {
     --color-brand-50: #f0f4fa;
     --color-brand-100: #e1e9f5;
@@ -15,7 +135,17 @@
     --color-wa-green: #25D366;
     --color-wa-hover: #1da851;
 
-    --font-sans: 'Inter', sans-serif;
+    --font-sans: 'Publica Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Touche', 'Publica Sans', system-ui, sans-serif;
+    --font-script: 'Shifa Rame', 'Touche', cursive;
+    --font-brand: 'Antipasto', 'Touche', sans-serif;
+    --font-sleep: 'strokeWeight', 'Publica Sans', sans-serif;
+}
+
+@layer base {
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-display);
+    }
 }
 
 .glass-nav {
@@ -29,4 +159,20 @@
 
 .card-shadow {
     box-shadow: 0 10px 25px -5px rgba(83, 117, 186, 0.1), 0 8px 10px -6px rgba(83, 117, 186, 0.05);
+}
+
+.catalog-gradient {
+    background: linear-gradient(180deg, #f5f5f2 0%, #afbfde 50%, #425b9e 100%);
+}
+
+@keyframes fondo-movimiento {
+    0% {
+        transform: scale(1.12) translate3d(0, 0, 0);
+    }
+    50% {
+        transform: scale(1.12) translate3d(-2.5%, -2.5%, 0);
+    }
+    100% {
+        transform: scale(1.12) translate3d(0, 0, 0);
+    }
 }

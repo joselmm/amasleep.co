@@ -13,10 +13,10 @@ export default function Footer() {
                                     <path d="M50,48 C50,48 38,36 38,29 C38,24 42,20 47,22 C50,24 50,24 50,24 C50,24 50,24 53,22 C58,20 62,24 62,29 C62,36 50,48 50,48 Z" fill="white" />
                                 </svg>
                             </div>
-                            <span className="text-2xl font-black tracking-wider text-white">ama <span className="text-brand-300 font-normal">sleep</span></span>
+                            <span className="text-2xl font-black font-display tracking-wider text-white"><span className="font-brand font-normal">ama</span> <span className="font-sleep text-brand-300 font-normal">sleep</span></span>
                         </div>
                         <p className="text-gray-400 text-sm max-w-md">
-                            Fabricación y Comercialización de Espuma Flexible de Poliuretano, Cassata y Productos para el descanso de alta calidad.
+                            Fabricación y Comercialización de Cassata y Productos para el descanso de alta calidad.
                         </p>
                     </div>
 

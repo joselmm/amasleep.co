@@ -1,6 +1,6 @@
 export default function About() {
     return (
-        <section id="nosotros" className="py-16 bg-slate-50">
+        <section id="nosotros" className="py-16">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-gray-100 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     <div className="space-y-6">
@@ -11,7 +11,7 @@ export default function About() {
                             Respaldo, Calidad y Tecnología en Espumas
                         </h2>
                         <p className="text-gray-600 leading-relaxed">
-                            En <strong>ama sleep</strong> somos especialistas en la fabricación y comercialización de Espuma Flexible de Poliuretano, Cassata de alta densidad y productos certificados para el descanso.
+                            En <strong>ama sleep</strong> somos especialistas en la fabricación y comercialización de Cassata de alta densidad y productos certificados para el descanso.
                         </p>
                         <p className="text-gray-600 leading-relaxed">
                             Cada modelo de nuestro portafolio ha sido meticulosamente estructurado combinando capas de espuma adaptable con soporte extra firme y sistemas ortopédicos para cuidar tu columna.
@@ -31,8 +31,8 @@ export default function About() {
                     </div>
 
                     <div className="relative">
-                        <img src="https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80"
-                             alt="Fábrica y Confort Ama Sleep"
+                        <img src="productos/luxury-white.jpg"
+                             alt="Colchón Ama Sleep - Confort y Calidad"
                              className="rounded-2xl shadow-lg w-full h-80 object-cover" />
                         <div className="absolute -bottom-6 -left-6 bg-brand-500 text-white p-6 rounded-2xl shadow-xl hidden sm:block">
                             <p className="text-2xl font-black">100%</p>

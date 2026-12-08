@@ -1,10 +1,10 @@
 export default function Contact() {
     return (
-        <section id="contacto" className="py-16 bg-white border-t border-gray-200">
+        <section id="contacto" className="py-16 border-t border-gray-200">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
 
-                    <div className="space-y-6">
+                    <div className="space-y-6 bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-sm border border-white/60 self-start">
                         <span className="text-brand-500 font-bold uppercase text-xs tracking-widest">Cotizaciones Directas</span>
                         <h2 className="text-3xl font-extrabold text-gray-900">¿Tienes dudas o necesitas una medida especial?</h2>
                         <p className="text-gray-600">
@@ -18,7 +18,7 @@ export default function Contact() {
                                 </div>
                                 <div>
                                     <p className="text-xs font-semibold text-gray-500 uppercase">Línea Directa / WhatsApp</p>
-                                    <a href="https://wa.me/573117083648" target="_blank" rel="noopener noreferrer" className="text-lg font-bold text-gray-900 hover:text-brand-500">
+                                    <a href="https://wa.me/573128975247" target="_blank" rel="noopener noreferrer" className="text-lg font-bold text-gray-900 hover:text-brand-500">
                                         311 708 36 48
                                     </a>
                                 </div>
@@ -72,10 +72,10 @@ export default function Contact() {
                             </div>
                         </div>
 
-                        <a href="https://wa.me/573117083648?text=Hola,%20me%20gustar%C3%ADa%20recibir%20el%20cat%C3%A1logo%20de%20precios%20y%20asesor%C3%ADa."
+                        <a href="https://wa.me/573128975247?text=Hola,%20me%20gustar%C3%ADa%20recibir%20el%20cat%C3%A1logo%20de%20precios%20y%20asesor%C3%ADa."
                            target="_blank"
                            rel="noopener noreferrer"
-                           className="w-full bg-wa-green hover:bg-wa-hover text-white text-center font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3 text-base">
+                           className="w-full bg-wa-green hover:bg-wa-hover text-white text-center font-bold font-display py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-3 text-base">
                             <i className="fa-brands fa-whatsapp text-2xl"></i>
                             <span>CHATEAR AHORA CON UN ASESOR</span>
                         </a>
