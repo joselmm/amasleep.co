@@ -12,6 +12,7 @@ import Footer from './components/Footer.jsx'
 import ProductModal from './components/ProductModal.jsx'
 import CartDrawer from './components/CartDrawer.jsx'
 import PromoModal from './components/PromoModal.jsx'
+import Snowfall from './components/Snowfall.jsx'
 
 function productFromHash() {
     if (typeof window === 'undefined') return null
@@ -86,6 +87,7 @@ export default function App() {
                 }}
             />
             <WhatsAppFloat />
+            <Snowfall />
             <div className="relative z-10">
                 <Header onOpenCart={openCart} />
                 <main className="flex-grow">

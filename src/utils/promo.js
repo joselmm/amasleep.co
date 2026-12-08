@@ -7,3 +7,10 @@ export function isNavidadParaSonarPromo(date = new Date()) {
     date.getDate() <= 25
   )
 }
+
+// Efecto de nieve: del 25 de noviembre al 31 de diciembre, sin importar el año.
+export function isSnowSeason(date = new Date()) {
+  const month = date.getMonth()
+  const day = date.getDate()
+  return (month === 10 && day >= 25) || month === 11
+}
