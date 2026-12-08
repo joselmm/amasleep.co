@@ -3,6 +3,9 @@ import { WHATSAPP_NUMBER } from '../data/products.js'
 import { useCart } from '../context/CartContext.jsx'
 import { navidadPromoWaSuffix } from '../utils/promo.js'
 
+const MEASURE_MIN_SCALE = 0.5
+const MEASURE_MAX_SCALE = 4
+
 export default function ProductModal({ product, onClose }) {
     const { addItem } = useCart()
     const [selectedSizes, setSelectedSizes] = useState([])
@@ -16,6 +19,17 @@ export default function ProductModal({ product, onClose }) {
     const [isDragging, setIsDragging] = useState(false)
     const [dragStart, setDragStart] = useState({ x: 0, y: 0 })
     const measureImgRef = useRef(null)
+    const measureViewportRef = useRef(null)
+    const measurePinchRef = useRef(null)
+    const measureScaleRef = useRef(1)
+    const measurePosRef = useRef({ x: 0, y: 0 })
+
+    const applyMeasureTransform = (nextScale, nextPos) => {
+        measureScaleRef.current = nextScale
+        measurePosRef.current = nextPos
+        setMeasureScale(nextScale)
+        setMeasurePos(nextPos)
+    }
 
     useEffect(() => {
         if (!product) return
@@ -23,8 +37,7 @@ export default function ProductModal({ product, onClose }) {
         setFoldable(false)
         setAdded(false)
         setShowMeasuresModal(false)
-        setMeasureScale(1)
-        setMeasurePos({ x: 0, y: 0 })
+        applyMeasureTransform(1, { x: 0, y: 0 })
         setIsDragging(false)
     }, [product])
 
@@ -37,8 +50,7 @@ export default function ProductModal({ product, onClose }) {
             if (e.key === 'Escape') {
                 if (showMeasuresModal) {
                     setShowMeasuresModal(false)
-                    setMeasureScale(1)
-                    setMeasurePos({ x: 0, y: 0 })
+                    applyMeasureTransform(1, { x: 0, y: 0 })
                     setIsDragging(false)
                     return
                 }
@@ -94,41 +106,41 @@ export default function ProductModal({ product, onClose }) {
     const handleOpenMeasures = (e) => {
         e.preventDefault()
         setShowMeasuresModal(true)
-        setMeasureScale(1)
-        setMeasurePos({ x: 0, y: 0 })
+        measurePinchRef.current = null
+        applyMeasureTransform(1, { x: 0, y: 0 })
+        setIsDragging(false)
     }
 
     const handleCloseMeasures = () => {
         setShowMeasuresModal(false)
-        setMeasureScale(1)
-        setMeasurePos({ x: 0, y: 0 })
+        measurePinchRef.current = null
+        applyMeasureTransform(1, { x: 0, y: 0 })
         setIsDragging(false)
     }
 
     const zoomIn = () => {
-        setMeasureScale((prev) => Math.min(prev + 0.25, 4))
+        applyMeasureTransform(Math.min(measureScaleRef.current + 0.25, MEASURE_MAX_SCALE), measurePosRef.current)
     }
 
     const zoomOut = () => {
-        setMeasureScale((prev) => Math.max(prev - 0.25, 0.5))
+        applyMeasureTransform(Math.max(measureScaleRef.current - 0.25, MEASURE_MIN_SCALE), measurePosRef.current)
     }
 
     const resetZoom = () => {
-        setMeasureScale(1)
-        setMeasurePos({ x: 0, y: 0 })
+        applyMeasureTransform(1, { x: 0, y: 0 })
     }
 
     const handleMeasureMouseDown = (e) => {
         if (e.button !== 0) return
         e.preventDefault()
         setIsDragging(true)
-        setDragStart({ x: e.clientX - measurePos.x, y: e.clientY - measurePos.y })
+        setDragStart({ x: e.clientX - measurePosRef.current.x, y: e.clientY - measurePosRef.current.y })
     }
 
     const handleMeasureMouseMove = (e) => {
         if (!isDragging) return
         e.preventDefault()
-        setMeasurePos({
+        applyMeasureTransform(measureScaleRef.current, {
             x: e.clientX - dragStart.x,
             y: e.clientY - dragStart.y,
         })
@@ -138,24 +150,82 @@ export default function ProductModal({ product, onClose }) {
         setIsDragging(false)
     }
 
+    const getMeasureViewportCenter = () => {
+        const rect = measureViewportRef.current?.getBoundingClientRect()
+        if (!rect) return { x: 0, y: 0 }
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+    }
+
+    // Pinch-to-zoom: dos dedos para acercar/alejar alrededor del punto medio.
+    const startMeasurePinch = (touches) => {
+        const [t1, t2] = touches
+        const center = getMeasureViewportCenter()
+        measurePinchRef.current = {
+            dist0: Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1,
+            scale0: measureScaleRef.current,
+            pos0: measurePosRef.current,
+            mid0: {
+                x: (t1.clientX + t2.clientX) / 2 - center.x,
+                y: (t1.clientY + t2.clientY) / 2 - center.y,
+            },
+        }
+        setIsDragging(true)
+    }
+
+    const moveMeasurePinch = (touches) => {
+        const pinch = measurePinchRef.current
+        if (!pinch) return
+        const [t1, t2] = touches
+        const center = getMeasureViewportCenter()
+        const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1
+        const rawScale = pinch.scale0 * (dist / pinch.dist0)
+        const nextScale = Math.min(Math.max(rawScale, MEASURE_MIN_SCALE), MEASURE_MAX_SCALE)
+        const ratio = nextScale / pinch.scale0
+        const mid = {
+            x: (t1.clientX + t2.clientX) / 2 - center.x,
+            y: (t1.clientY + t2.clientY) / 2 - center.y,
+        }
+        applyMeasureTransform(nextScale, {
+            x: mid.x - (pinch.mid0.x - pinch.pos0.x) * ratio,
+            y: mid.y - (pinch.mid0.y - pinch.pos0.y) * ratio,
+        })
+    }
+
     const handleMeasureTouchStart = (e) => {
+        if (e.touches.length === 2) {
+            startMeasurePinch(e.touches)
+            return
+        }
         if (e.touches.length !== 1) return
+        measurePinchRef.current = null
         const touch = e.touches[0]
         setIsDragging(true)
-        setDragStart({ x: touch.clientX - measurePos.x, y: touch.clientY - measurePos.y })
+        setDragStart({ x: touch.clientX - measurePosRef.current.x, y: touch.clientY - measurePosRef.current.y })
     }
 
     const handleMeasureTouchMove = (e) => {
-        if (!isDragging || e.touches.length !== 1) return
+        if (e.touches.length === 2) {
+            e.preventDefault()
+            moveMeasurePinch(e.touches)
+            return
+        }
+        if (e.touches.length !== 1 || !isDragging) return
         const touch = e.touches[0]
         e.preventDefault()
-        setMeasurePos({
+        applyMeasureTransform(measureScaleRef.current, {
             x: touch.clientX - dragStart.x,
             y: touch.clientY - dragStart.y,
         })
     }
 
-    const handleMeasureTouchEnd = () => {
+    const handleMeasureTouchEnd = (e) => {
+        measurePinchRef.current = null
+        if (e.touches.length === 1) {
+            const touch = e.touches[0]
+            setIsDragging(true)
+            setDragStart({ x: touch.clientX - measurePosRef.current.x, y: touch.clientY - measurePosRef.current.y })
+            return
+        }
         setIsDragging(false)
     }
 
@@ -360,6 +430,7 @@ export default function ProductModal({ product, onClose }) {
                     </div>
 
                     <div
+                        ref={measureViewportRef}
                         className="flex-1 overflow-hidden relative select-none touch-none"
                         onMouseDown={handleMeasureMouseDown}
                         onMouseMove={handleMeasureMouseMove}
@@ -392,7 +463,7 @@ export default function ProductModal({ product, onClose }) {
                         Usa los botones para acercar/alejar o arrastra la imagen
                     </div>
                     <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 bg-neutral-800/90 text-xs text-white px-3 py-1.5 rounded-full shadow-lg sm:hidden">
-                        Arrastra para mover y usa los botones para zoom
+                        Pellizca para hacer zoom y arrastra para mover
                     </div>
                 </div>
             </div>
